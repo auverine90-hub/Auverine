@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #101110;
+  --color-charcoal-deep: #181a18;
+  --color-card-dark: #202320;
+  --color-forest: #183f32;
+  --color-emerald-deep: #204b3b;
+  --color-gold: #b49a6a;
+  --color-ivory: #f4f0e8;
+  --color-ash: #a8aaa3;
+  --color-border-dark: #343832;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-primary: #f6f4ef;
+  --bg-secondary: #ece8de;
+  --bg-card: #ffffff;
+  --accent-primary: #183f32;
+  --accent-gold: #9e824f;
+  --text-primary: #171916;
+  --text-secondary: #5c5f58;
+  --border-subtle: #d8d3c8;
+  --surface-elevated: #e5e0d5;
+}
+
+.dark {
+  --bg-primary: #101110;
+  --bg-secondary: #181a18;
+  --bg-card: #202320;
+  --accent-primary: #183f32;
+  --accent-gold: #b49a6a;
+  --text-primary: #f4f0e8;
+  --text-secondary: #a8aaa3;
+  --border-subtle: #343832;
+  --surface-elevated: #262a26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth semantic surfaces */
+.auv-bg {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+.auv-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+.auv-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
+}
+.auv-border {
+  border-color: var(--border-subtle);
+}
+.auv-text-muted {
+  color: var(--text-secondary);
+}
+.auv-text-gold {
+  color: var(--accent-gold);
+}
+.auv-btn-primary {
+  background-color: var(--accent-primary);
+  color: #f4f0e8;
+}
+.auv-btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+/* Subtle dark scrollbar for management dashboards */
+.auv-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.auv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.auv-scroll::-webkit-scrollbar-thumb {
+  background: #343832;
+}
+.auv-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b49a6a;
+}
+
+/* Luxury compositor motion utilities */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-right {
+  animation: drawerInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-left {
+  animation: drawerInLeft 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop {
+  animation: backdropIn 0.22s ease-out both;
+}
+
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-drawer-right,
+  .animate-drawer-left,
+  .animate-backdrop {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AUVERINE",
+  "description": "Luxury women's fashion storefront featuring timeless dresses, linen essentials, tailored co-ord sets, and seamless Indian e-commerce architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Product imagery is publicly readable for storefront display,
+    // while ALL writes/deletes are strictly blocked on the client so
+    // uploads must pass through the authenticated Express server
+    // (RBAC check + magic-byte inspection + sharp optimization).
+    match /products/{productId}/{assetId}/{fileName} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
